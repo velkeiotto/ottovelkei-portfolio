@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #e2e1dd; --ink: #232323; --mute: #5b5954; --line: #c9c7c2; --card: #ffffff; --acc: #1f5a2c; --dark: #232323; --lemon: #ffd84d; --bad: #b3412e; }
+  :root { --bg: #e2e1dd; --ink: #232323; --mute: #5b5954; --line: #c9c7c2; --card: #ffffff; --acc: #1f5a2c; --dark: #232323; --lemon: #ffd84d; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -51,7 +51,6 @@
 
   section.block { padding: 88px 0 0; }
   section.block:last-of-type { padding-bottom: 96px; }
-  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--acc); }
   .h { font-size: clamp(40px, 6vw, 72px); margin-top: 8px; }
   .intro { color: var(--mute); margin-top: 14px; font-size: 18px; max-width: 720px; }
 
@@ -62,17 +61,15 @@
   .hero .photo { position: relative; justify-self: end; width: 100%; max-width: 400px; }
   .hero .photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 60px rgba(35,35,35,.22); transform: rotate(2deg); }
 
-  .pc h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: .5px; }
-
-  /* boldog / agyfasz */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; align-items: start; }
-  .pc { background: var(--card); border-radius: 24px; padding: 30px 32px 20px; }
-  .pc ul { list-style: none; margin-top: 18px; }
-  .pc li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
-  .pc li::before { content: "+"; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #fff; font-weight: 800; font-size: 17px; line-height: 1; margin-top: 1px; }
-  .pc.bad li::before { content: "✕"; background: var(--bad); font-size: 12px; }
-  .pc li b { display: block; font-size: 17px; font-weight: 800; line-height: 1.35; }
-  .pc li span { display: block; color: var(--mute); font-size: 15px; margin-top: 3px; }
+  /* értékek */
+  .values { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; margin-top: 28px; background: var(--card); border-radius: 24px; padding: 6px 40px; }
+  .val { padding: 30px 0 32px; }
+  .val:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .val .n { font-family: 'Anton', Impact, sans-serif; font-size: 15px; letter-spacing: 1px; color: var(--acc); }
+  .val h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 36px; line-height: 1; text-transform: uppercase; letter-spacing: .5px; margin-top: 12px; }
+  .val p { margin-top: 14px; font-size: 16px; }
+  .val .why { margin-top: 16px; color: var(--mute); font-size: 15px; }
+  .val .why b { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--acc); margin-bottom: 3px; }
 
   /* skillek */
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; align-items: start; }
@@ -94,11 +91,14 @@
 
   @media (max-width: 860px) {
     section.block { padding-top: 64px; }
-    .pair, .skills { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+    .values { grid-template-columns: 1fr; padding: 4px 22px; }
+    .val:nth-child(n+2) { border-top: 1px solid var(--line); }
+    .val h3 { font-size: 32px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; }
     .hero p { font-size: 18px; }
     .hero .photo { justify-self: center; max-width: 320px; }
-    .pc, .col { padding: 26px 22px 16px; }
+    .col { padding: 26px 22px 16px; }
     .col h3 { font-size: 38px; }
   }
   @media (max-width: 420px) { .wrap { padding: 0 16px; } .col > header { flex-direction: column; align-items: flex-start; gap: 6px; } .col > header p { text-align: left; } }
@@ -131,26 +131,38 @@
 
 <section class="block" id="rolam">
   <div class="wrap">
-    <h2 class="display h">Így működöm</h2>
-    <p class="intro">Mindenkinek megvannak a maga dolgai, ezek az enyémek.</p>
-    <div class="pair">
-      <article class="pc good">
-        <h3>Boldog Ottó receptje</h3>
-        <ul>
-          <li><div><b>Rám bízod a hogyant</b><span>Megmondod, mi a cél, a módját rám hagyod.</span></div></li>
-          <li><div><b>Tisztázzuk, mi a dolgom</b><span>Az elején megbeszéljük, mi tartozik hozzám és mit várunk egymástól, aztán időnként megnézzük, működik-&#8288;e még így.</span></div></li>
-          <li><div><b>Őszinte vagy velem</b><span>Inkább mondd ki egyenesen, mint hogy kerülgessük a forró kását. Ne aggódj, bírom a kritikát.</span></div></li>
-          <li><div><b>Észreveszed, ha valami jól sikerült</b><span>Azt is, amit csendben, a háttérben oldottam meg. Nagyon jólesik, ha kimondod.</span></div></li>
-          <li><div><b>Kirángatsz a munkából</b><span>Hajlamos vagyok teljesen belemerülni és akár órákig nem enni-inni. Utálom, hogy ezt szoktam csinálni, ezért szeretem, ha valaki kizökkent, például kihív cigizni vagy valami.</span></div></li>
-        </ul>
+    <h2 class="display h">Értékeim</h2>
+    <p class="intro">A következő dolgok fontosak nekem.</p>
+    <div class="values">
+      <article class="val">
+        <div class="n">01</div>
+        <h3>Nyugalom</h3>
+        <p>Nem kapkodok: előbb átgondolom a dolgokat, aztán döntök. A sürgetés nálam nem gyorsít.</p>
       </article>
-      <article class="pc bad">
-        <h3>Idegbeteg Ottó receptje</h3>
-        <ul>
-          <li><div><b>Kapkodás és sürgetés</b><span>Amikor minden tegnapra kell.</span></div></li>
-          <li><div><b>Szétszórt feladatok</b><span>Egy kérés chatben, egy a folyosón, egy e-mailben, brief nélkül.</span></div></li>
-          <li><div><b>Egymásnak ellentmondó kérések</b><span>Ugyanarról a feladatról mindenki mást mond.</span></div></li>
-        </ul>
+      <article class="val">
+        <div class="n">02</div>
+        <h3>Rend</h3>
+        <p>Rendezett, tiszta környezetben tudok igazán jól létezni és dolgozni. A munkámban is szeretem, ha minden a helyén van: átlátható feladatok, rendszerbe szervezett folyamatok.</p>
+      </article>
+      <article class="val">
+        <div class="n">03</div>
+        <h3>Önállóság</h3>
+        <p>Ha ismerem a célt és a kereteket, szeretem én kitalálni, hogyan jutok el odáig. A döntéseim következményét is vállalom.</p>
+      </article>
+      <article class="val">
+        <div class="n">04</div>
+        <h3>Játék</h3>
+        <p>Szerintem a játék nem a munka ellentéte. Amiben megtalálom a játékot, abban órákig el tudok merülni; amiben nincs, az nehezen megy.</p>
+      </article>
+      <article class="val">
+        <div class="n">05</div>
+        <h3>Azonnali őszinteség</h3>
+        <p>Hiszek az első gondolat és a megérzés erejében, ezért amit érzek, azt rögtön kimondom, nem pörgetem magamban. A munkában ugyanígy: ha valami nem működik, azonnal jelzem, nem a határidő előtt derül ki.</p>
+      </article>
+      <article class="val">
+        <div class="n">06</div>
+        <h3>Támogatás és tisztelet</h3>
+        <p>Hiszek abban, hogy egymást segítve, biztatva és tisztelve jutunk a legmesszebbre. Nem hagyom egyedül a másikat a gondjával és tisztelem az idejét, a munkáját, a határait. Jólesik, ha ezt én is visszakapom.</p>
       </article>
     </div>
   </div>
@@ -158,8 +170,7 @@
 
 <section class="block" id="skillek">
   <div class="wrap">
-    <div class="eyebrow">Skillset</div>
-    <h2 class="display h">Amit tudok</h2>
+    <h2 class="display h">Skillset</h2>
     <p class="intro">Az aktív skilljeimet mostanában is használom, a passzívakat korábban használtam. Mindkét oszlopban a legerősebb tudással kezdem.</p>
 
     <div class="skills">
