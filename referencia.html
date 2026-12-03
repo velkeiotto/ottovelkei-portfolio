@@ -123,8 +123,11 @@
   /* AI */
   .ai { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 28px; }
   .clip { background: var(--card); border-radius: 16px; overflow: hidden; }
-  .clip video { pointer-events: none; }
-  .clip video { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #111; }
+  .clip .v { position: relative; }
+  .clip video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #111; pointer-events: none; }
+  /* ha a telefon nem engedi az automatikus lejátszást (pl. energiatakarékos mód): előnézeti kép + koppintásra indul */
+  .clip.tap video { pointer-events: auto; cursor: pointer; }
+  .clip.tap .v::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23232323'/%3E%3C/svg%3E") 55% 50% / 26px no-repeat; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
   .clip p { padding: 12px 16px 14px; font-size: 15px; font-weight: 700; }
   .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .stack span { background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
@@ -284,9 +287,9 @@
     <h2 class="display">Amit magam építek</h2>
     <p class="intro">2026-ban AI segítségével egyedül fejlesztettem le egy marketing- és ügyfélkezelő rendszert kisvállalkozásoknak: lead-kezelés, ajánlatkészítés, automata email- és SMS-sorozatok, landingoldalak mérésekkel, Meta Pixel és Conversions API. Az alábbi termékvideókat is én készítettem, kódból. <a class="more-link" href="https://mingello.com" target="_blank" rel="noopener">mingello.com ↗</a></p>
     <div class="ai">
-      <figure class="clip"><video src="video/1-tudasbazis-script.mp4" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: tudásbázis és forgatókönyv"></video><p>Tudásbázisból videós forgatókönyv</p></figure>
-      <figure class="clip"><video src="video/2-tolcser-uzleti-terv.mp4" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: tölcsér és üzleti terv"></video><p>Marketingtölcsér és üzleti terv</p></figure>
-      <figure class="clip"><video src="video/3-lead-ajanlat.mp4" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: lead és ajánlat"></video><p>Lead-kezelés és ajánlatkészítés</p></figure>
+      <figure class="clip"><div class="v"><video src="video/1-tudasbazis-script.mp4" poster="video/1-tudasbazis-script.jpg" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: tudásbázis és forgatókönyv"></video></div><p>Tudásbázisból videós forgatókönyv</p></figure>
+      <figure class="clip"><div class="v"><video src="video/2-tolcser-uzleti-terv.mp4" poster="video/2-tolcser-uzleti-terv.jpg" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: tölcsér és üzleti terv"></video></div><p>Marketingtölcsér és üzleti terv</p></figure>
+      <figure class="clip"><div class="v"><video src="video/3-lead-ajanlat.mp4" poster="video/3-lead-ajanlat.jpg" autoplay muted loop playsinline preload="auto" aria-label="Termékvideó: lead és ajánlat"></video></div><p>Lead-kezelés és ajánlatkészítés</p></figure>
     </div>
 
     <article class="case">
@@ -324,6 +327,14 @@
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => { frame.innerHTML = ''; });
 
+  // Termékvideók: ha az automatikus lejátszás tiltva van (pl. iPhone energiatakarékos módban), koppintásra induljanak
+  document.querySelectorAll('.clip video').forEach(v => {
+    const fig = v.closest('.clip');
+    const p = v.play();
+    if (p) p.catch(() => fig.classList.add('tap'));
+    v.addEventListener('playing', () => fig.classList.remove('tap'));
+    v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); });
+  });
 </script>
 </body>
 </html>
